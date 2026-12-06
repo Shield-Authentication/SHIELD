@@ -1,0 +1,209 @@
+SHIELD 2.2.1-BACKUP — MANUAL TWO-PHONE TEST CHECKLIST
+====================================================
+Use this with the latest SHIELD.apk in this folder. No app changes were made
+to prepare this checklist. These are tests for YOU to perform on physical phones;
+the earlier emulator evidence is separate.
+
+SETUP
+- A and B are Android phones. Install the same latest APK on both.
+- Enable a supported screen lock/strong biometric on both. Android 11+ is
+  recommended for device-lock fallback. An iPhone cannot install this APK.
+- Begin with both phones on the SAME Wi-Fi, VPN off, automatic time zone on.
+- Create ONE online test account on A. On B use Sign in with that same account;
+  do not register a second account to access A's content.
+- Save the exact dashboard email, normal password, SIX-DIGIT SHIELD authenticator
+  PIN and the once-shown recovery key. The Android screen-lock PIN is separate.
+- Use fictional content. Record phone models, app version, connection, exact
+  steps, expected result, actual result, PASS/FAIL and screenshot for each test.
+- Existing accounts: confirm generator setup in Security & Access > Code generator.
+
+Credential guide:
+Normal password: 12-128 characters; normal account password.
+Authenticator PIN: your chosen SIX digits; unlocks the generator inside SHIELD.
+Verification code: SIX temporary digits shown by the generator; not a fixed code.
+Restricted credential: different secondary password/phrase, 8-128 characters.
+Backup passphrase: separate 12+ character phrase protecting the saved file.
+
+RECOMMENDED ORDER
+Setup -> T01 LOW -> T02 MEDIUM -> T03 HIGH -> restore trust -> T04 restricted
+-> content/security/backup/reinstall tests -> recovery -> negative/lockout tests.
+Deliberate wrong password/code submissions affect device risk for 30 minutes.
+Do not do those first if you want clean LOW/MEDIUM demonstrations.
+
+T01 — FAMILIAR DEVICE / LOW
+Phone A: finish registration or a normal full sign-in. Sign out explicitly.
+On the same A, same connection/context, enter the same email and Continue.
+Expected: blue Verify screen, then Android verification when YOU tap Verify.
+Complete the enrolled biometric/device-lock check. Expect full account access.
+No SHIELD password or generator code should be required for a clean LOW flow.
+Also cancel Android verification once: expect no access; retry should work.
+If Password+Code appears, check trust, reports, recent failures, connection and
+Why am I being asked? Choosing Use password instead intentionally uses that path.
+Keep A normally signed in for the cross-phone security tests.
+
+T02 — NEW DEVICE / MEDIUM
+Phone B: open a fresh installation; enter A's exact account email > Continue.
+Enter NORMAL password > Continue > Open code generator.
+Enter the SIX-DIGIT authenticator PIN you chose for this account on A.
+Unlock generator > Use this code > Continue.
+Expected in a clean matching context: Password -> Code -> full account.
+Verify A's documents/notes appear. There is no SMS or code displayed on A.
+A does not need to be active or signed in to generate B's code.
+Other risk signals can legitimately make B HIGH, adding device verification.
+Once B has signed in and is trusted, it is no longer a new installation.
+To repeat MEDIUM: remove B's trust, sign B out, then sign in again; or reinstall
+B (new device identity). Keep the context stable and clear reports first.
+
+T03 — HIGH RISK, REPRODUCIBLE WITHOUT WRONG-PASSWORD LOCKOUTS
+Keep A and B signed in normally after T02.
+On A: Security & Access > Trusted devices > find B's device card > This wasn't me.
+Expected: B's sessions are revoked and B is flagged. A should remain signed in.
+On B: keep the app foregrounded; wait roughly 30 seconds or use Refresh account.
+Expected: return to sign-in on the next session check/request.
+On B: enter same email > normal password > generator PIN > Use this code >
+Continue > blue Verify > complete Android verification.
+Expected: Password -> Code -> Device verification. Code alone must not grant access.
+Cancel final device check once: no account access; then retry it successfully.
+RESET: On A, Trusted devices > B > Trust again. This clears the report flag.
+Sign B out, keep context stable and sign in again to check familiar behavior.
+If you deliberately entered 3+ wrong passwords/codes, restoring trust does not
+erase those recent failure events; allow 30 minutes before expecting clean LOW.
+Alternative HIGH test: on a password screen submit 3 wrong passwords, Start over,
+then sign in correctly. The risk decision changes on the NEW sign-in attempt.
+
+T04 — RESTRICTED / DURESS
+In FULL access, create four disposable items:
+  Ordinary document (Private OFF); private document (Private ON);
+  ordinary note (Private OFF); private note (Private ON).
+Also keep a private PDF if testing PDF privacy.
+Security & Access > Restricted access > current NORMAL password > choose and
+confirm a DIFFERENT secondary credential > Save restricted credential.
+Sign out. Enter email. If shown Verify, choose Use password instead.
+Enter the SECONDARY credential in the NORMAL Password field > Continue.
+Expected: ordinary-looking dashboard, ordinary items visible, private items and
+Security & Access/backup controls absent. No duress activation warning or badge.
+No special code/biometric step should be added after accepting the secondary credential.
+Sign out > sign in normally with normal credentials/Android verification.
+Expected: full contents and security controls return; nothing was deleted.
+With normal access, remove restricted credential using the normal password.
+The removed secondary credential must then be rejected at password entry.
+
+T05 — TEXT DOCUMENTS AND NOTES
+Add ordinary/private documents with unique titles and text. Add both note types.
+On B, Refresh account: same content and private markings should be retained.
+Restart A's app and verify persistence. Delete a disposable item on A; refresh B:
+it should disappear there too. Do not delete another person's study material.
+Repeat restricted/full access to verify private notes as well as documents.
+
+T06 — CAMERA, PDF IMPORT AND VIEWER
+Documents > Add > Scan a page with the camera. Capture two pages, give a unique
+name, save. Open the PDF inside SHIELD; use Next page and Previous page.
+Expected: both captured pages render in order. Open the same PDF on B as well.
+Import a small valid unprotected PDF via Choose a PDF file; save and open it.
+Check private PDF hidden in restricted access and available again in full access.
+Cancel camera/file selection: app should remain usable without adding an item.
+Try a PDF larger than 20 MiB: expect a size error and no crash/saved partial item.
+A malformed/encrypted PDF may not render; record its actual error separately.
+
+T07 — TRUST, SIGN-OUT AND ACTIVITY
+Remove trust on B's card from A while B is signed in.
+Expected: remove trust affects future login; it does NOT immediately sign B out.
+Sign B out and sign back in: Password+Code is expected in matching context.
+Use Trust again to restore B's trust; this also clears its report flag.
+From A, B's card > Sign out: B should lose access on the next request/check.
+Sign B in again. From A, Sign out all other sessions: B ends, A remains active.
+Recent security activity: find the corresponding sign-ins/actions; tap a sign-in
+to inspect device/method details and available actions. One completed sign-in
+should not be represented as separate duplicate success rows for each factor.
+Privacy & sign-in data: all explanations should be readable and navigation works.
+
+T08 — CONTINUOUS REASSESSMENT / NETWORK LOSS
+Start a clean LOW session on A; leave app foregrounded.
+Change from Wi-Fi to mobile data. Wait around 30 seconds or Refresh account.
+Observe Why? if re-verification appears. One weak signal alone need not escalate;
+no re-verification for a minor change is not automatically a bug.
+For a controlled multiple-signal test, start with Wi-Fi/VPN off/automatic time zone,
+then switch to mobile data AND temporarily choose a different device time zone.
+These change connection type and time-zone signals; risk can rise to MEDIUM.
+Expect contextual re-verification instead of silent continued access when risk
+exceeds the session's original level. Restore original network/time-zone settings
+after this test and complete normal sign-in to update the baseline.
+For a deterministic session-enforcement test use A to revoke B (T07).
+Turn internet OFF, try Refresh account or a save; expect a recoverable connection
+error, not fake success. Turn internet ON and retry; account should remain usable.
+Do not expect this online app to sign in or restore backups without internet.
+For idle expiry, leave SHIELD closed/backgrounded >30 minutes, then reopen;
+re-authentication is expected. Leaving it foregrounded runs activity checks.
+
+T09 — OPTIONAL ENCRYPTED SAFETY COPY
+Create a disposable private note, document and two-page PDF with unique names.
+A > Security & Access > Backup & restore > choose/confirm a separate backup
+passphrase > Save encrypted safety copy > save .shieldbackup in Downloads.
+Keep the file outside SHIELD's app-private storage. Transfer it to B if needed.
+Wrong passphrase + choose file: expect refusal before any content is changed.
+Correct passphrase + choose file: review count, then Cancel restore. No changes.
+Choose again + Restore missing items with everything still present: duplicates
+are skipped; item counts must not grow.
+Delete ONLY the three disposable test items. Restore the same file: deleted items
+return; other existing items remain. Open restored PDF and check both pages.
+Refresh B: restored online contents appear there too. Recheck private items in T04.
+Optional: on B reinstall the app, sign in normally to the SAME account, then
+restore this file. It must work despite the old phone encryption key being gone.
+Do not create a new account to restore this same-account backup.
+Another-account test: while signed into a separate test account, try to unlock
+the first account's copy. It must be refused without importing any items.
+Optional corruption: modify a DUPLICATE backup file; restore must reject it.
+If interrupted during uploads, some items may already be restored. Reconnect and
+retry the file; matching existing copies are skipped. This is not an atomic restore.
+Limits: 100 total account items; 32 MiB backup; 20 MiB/PDF; 1 MiB/text item.
+No backup file is required for ordinary online login or reinstall.
+
+T10 — REINSTALL / DATA PERSISTENCE
+Save disposable content and confirm it is visible on both A and B first.
+Uninstall ONLY B's test installation and install the latest APK again.
+Sign in to SAME email with normal password and PIN-generated code; complete any
+required Android verification. Expected: online contents still present WITHOUT
+selecting a backup. Reinstall creates a new device identity, so MEDIUM/HIGH may
+be correct; it need not be LOW. Old installation records may remain in history.
+
+T11 — GENERATOR CONFIGURATION / RECOVERY (NEAR THE END)
+Normal full access > Code generator: try wrong current password once; reject.
+Use correct current password to choose/confirm a new SIX-DIGIT PIN.
+Sign out; choose Password+Code flow; new PIN must work and old PIN be rejected.
+Forgot your password?: use saved recovery key; choose new normal password and
+new generator PIN; save the NEW replacement recovery key.
+Expected: old sessions on A/B end; documents remain; new credentials sign in.
+To check the old normal password is rejected, choose Use password instead if
+familiar-device verification is offered. The old recovery key is replaced too.
+
+T12 — NEGATIVE / EXPIRY / LOCKOUT TESTS (LAST)
+- Unknown email: actionable no-online-account error; no other account exposed.
+- Duplicate registration: existing account error; no overwriting the account.
+- Invalid email, short/mismatched password/PIN: reject without creating account.
+- Wrong normal password: no access. Three failures then Start over -> HIGH.
+- Wrong six-digit verification code: no access.
+- Correct password -> generator -> wait past FIVE MINUTES from sign-in start:
+  old sign-in/code expires. Start over; a new attempt works.
+- After completing a sign-in, its old attempt/code cannot grant another session.
+- Wrong generator PIN: no code; correct PIN works before lockout.
+- FIVE wrong generator PINs: generator locked TEN MINUTES for the account.
+  Do this last: the lock can affect testing on BOTH phones. Wait ten minutes
+  and start a fresh sign-in, or use recovery/current-password PIN setup.
+- Cancel Android verification: no access, including HIGH's final step.
+- Start over/back navigation: no bypass of unfinished verification.
+- Wrong current password in restricted setup/removal: reject, no crash/change.
+- Recovery with an incorrect key: reject without resetting the account.
+
+RECORD TEMPLATE (ONE PER TEST)
+Test ID/name:
+App version / phone model / Android version:
+Account identifier (never record passwords/PINs/keys):
+Network / initial trust / previous report or failure state:
+Actions:
+Expected:
+Actual:
+PASS / FAIL / BLOCKED:
+Screenshot/video filename and exact error:
+
+Keep password/code failure tests and account recovery until the end to avoid
+mistaking their intentional effect on later risk decisions for a bug.

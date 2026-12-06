@@ -1,0 +1,27 @@
+SHIELD SOURCE SETUP — PUBLICATION DRAFT
+=======================================
+
+Android
+-------
+Open Android/ in Android Studio. Requirements: JDK 17, Android SDK platform 35, Gradle wrapper 8.10.2. Set sdk.dir in local.properties or ANDROID_HOME.
+
+Configure the API origin when building:
+  ./gradlew -PSHIELD_API_ORIGIN=https://YOUR-TEAM-WORKER.workers.dev :app:testDebugUnitTest :app:assembleDebug
+
+The default origin is https://example.invalid. Do not distribute an APK until a dedicated release signing identity is configured and the backend origin points to the team's new deployment. The old APK is intentionally excluded from this repository draft.
+
+Backend
+-------
+Use Node.js 24:
+  node --test tests/backend.test.js
+  node scripts/build.mjs
+
+The build script creates dist/server/index.js. For a new Cloudflare deployment, follow docs/deployment/NEW_CLOUDFLARE_DEPLOYMENT.md and Backend/README.md. Configure fresh D1 and R2 resources and provision OTP_KEY, STORAGE_KEY and APK_UPLOAD_KEY as Worker secrets. Never commit secrets.
+
+Database migrations for a new database:
+  drizzle/0000_shield.sql
+  drizzle/0001_generator.sql
+
+Do not reset or run the initial schema migration against an existing database.
+
+See SHIELD_User_Guide.txt for the application workflow and SECURITY.md for limitations.

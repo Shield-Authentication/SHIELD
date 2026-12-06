@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run backend tests
+        working-directory: Backend
+        run: node --test tests/backend.test.js
+      - name: Build Worker bundle
+        working-directory: Backend
+        run: node scripts/build.mjs
+
+  android:
+    name: Android unit tests and debug build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Make Gradle wrapper executable
+        run: chmod +x Android/gradlew
+      - name: Run JVM tests and assemble debug APK
+        working-directory: Android
+        run: ./gradlew -PSHIELD_API_ORIGIN=https://example.invalid :app:testDebugUnitTest :app:assembleDebug

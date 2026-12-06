@@ -1,0 +1,2 @@
+# Copy the property into your local Gradle user properties or pass it with -P.
+SHIELD_API_ORIGIN=https://YOUR-TEAM-WORKER.workers.dev

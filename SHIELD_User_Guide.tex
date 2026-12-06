@@ -1,0 +1,236 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=18.35mm,right=18.35mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,fancyhdr,lastpage,titlesec,tocloft}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={SHIELD - User Guide},pdfauthor={Group 20}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.06}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape S.H.I.E.L.D. / User Guide}
+\fancyhead[R]{\small Group 20}
+\fancyfoot[L]{\small Android 2.2.1-backup}
+\fancyfoot[R]{\small\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\titlespacing*{\subsection}{0pt}{5pt}{3pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\begin{document}
+
+\begin{center}{\LARGE\bfseries S.H.I.E.L.D.}\\[5pt]Secure Human Identity with Explainable Login and Duress\\[7pt]User Guide\\Group 20 $\mid$ Phase II $\mid$ November 2026\end{center}\tableofcontents
+\newpage
+SHIELD is an Android application for signing in according to the risk of an attempt and keeping documents and notes in an online account. This guide explains how to use the submitted app. No Android Studio, laptop server or programming setup is needed.
+\par
+
+\phantomsection\section*{1 Getting started}\addcontentsline{toc}{section}{1 Getting started}
+Use an Android phone running Android 8 or later with internet access and a supported screen lock or strong biometric. Android 11 or later is recommended for device-lock fallback. This APK does not run on an iPhone or iPad.
+\par
+
+\phantomsection\subsection*{1.1 Install the app}\addcontentsline{toc}{subsection}{1.1 Install the app}
+\begin{enumerate}
+\item Obtain the signed SHIELD APK from the project GitHub Releases page after the team publishes a verified release.
+\item Open the downloaded APK. If Android asks, allow this browser or file manager to install the app, then tap \textbf{Install}. This is a directly installed course-project APK.
+\item Open \textbf{S.H.I.E.L.D.} and keep the phone connected to the internet. If updating our existing app, install over it rather than uninstalling first.
+\end{enumerate}
+\phantomsection\subsection*{1.2 Create an account}\addcontentsline{toc}{subsection}{1.2 Create an account}
+\begin{enumerate}
+\item Tap \textbf{New here? Create an account} on the sign-in screen.
+\item Enter an email address and choose a normal password of 12 to 128 characters. Confirm the password.
+\item Choose and confirm a separate \textbf{six-digit authenticator PIN}, then tap \textbf{Create account}. This PIN is for SHIELD, not the phone screen lock.
+\item Save the recovery key shown on screen before tapping \textbf{I saved it}. It is shown only once and is needed if you forget your password.
+\end{enumerate}
+The account opens with eight fictional example documents. They can be kept for testing or deleted. Use sample material when evaluating the app; do not upload real identity or medical records.
+\par
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2697\linewidth}>{\raggedright\arraybackslash}p{0.6603\linewidth}}
+\toprule
+\textbf{Keep track of} & \textbf{What it is used for}\\\midrule
+Normal password & Normal sign-in and confirmation of security settings.\\
+Authenticator PIN & Unlocking SHIELD's built-in code generator.\\
+Recovery key & Resetting a forgotten password and authenticator PIN.\\
+\bottomrule\end{tabular}}
+\begingroup\small
+For a second phone, use \textbf{Sign in} with this same account email. Creating another account will not give it access to the first account's documents.
+\par
+\endgroup
+\phantomsection\subsection*{1.3 Finding your way around}\addcontentsline{toc}{subsection}{1.3 Finding your way around}
+After signing in, the home screen shows \textbf{Documents} and \textbf{Notes}. Scroll down to open \textbf{Security \& Access} or \textbf{Sign out}. Use the \textbf{Back} arrow to return from a screen. Tap \textbf{Refresh account} to load changes made on another phone.
+\par
+
+\newpage
+\phantomsection\section*{2 Signing in}\addcontentsline{toc}{section}{2 Signing in}
+Enter your account email and tap \textbf{Continue}. SHIELD chooses the next steps automatically. There is no scenario selector. The connection, device trust, recent unsuccessful attempts and devices you report can affect the path.
+\par
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3627\linewidth}>{\raggedright\arraybackslash}p{0.5673\linewidth}}
+\toprule
+\textbf{Situation} & \textbf{Steps normally shown}\\\midrule
+Familiar device / LOW & Device verification\\
+New or untrusted device / MEDIUM & Password, then verification code\\
+Higher-risk attempt / HIGH & Password, verification code, then device verification\\
+Secondary restricted credential & Ordinary-looking account with private content hidden\\
+\bottomrule\end{tabular}}
+\phantomsection\subsection*{2.1 Familiar device}\addcontentsline{toc}{subsection}{2.1 Familiar device}
+On the verification screen, tap the blue \textbf{Verify} button. Complete Android's biometric or device-lock prompt. Successful verification opens your account. Cancelling the prompt leaves you outside the account. To use the password route, tap \textbf{Use password instead}.
+\par
+
+\phantomsection\subsection*{2.2 Password and six-digit code}\addcontentsline{toc}{subsection}{2.2 Password and six-digit code}
+\begin{enumerate}
+\item Enter your \textbf{normal account password} and tap \textbf{Continue}.
+\item On \textbf{Enter the verification code}, tap \textbf{Open code generator}.
+\item Enter the \textbf{six-digit authenticator PIN} chosen when the account was created, then tap \textbf{Unlock generator}.
+\item The generator displays a temporary six-digit code. Tap \textbf{Use this code} to fill it in, then tap \textbf{Continue} on the verification screen.
+\end{enumerate}
+\begingroup\small
+The PIN and code are different: you choose the PIN; SHIELD generates the code. No SMS is sent. The generator works on the phone being used to sign in, with internet access. Another signed-in phone is not needed.
+\par
+\endgroup
+\phantomsection\subsection*{2.3 Higher-risk attempt}\addcontentsline{toc}{subsection}{2.3 Higher-risk attempt}
+Complete the password and code steps above. SHIELD then shows the blue \textbf{Verify} button. Complete Android's device verification to finish signing in. Completing the code step alone does not open the account on this path.
+\par
+
+\phantomsection\subsection*{2.4 Understanding an extra check}\addcontentsline{toc}{subsection}{2.4 Understanding an extra check}
+Tap \textbf{Why am I being asked?} to read the reasons for the current sign-in checks. A new phone can require more steps, and a Wi-Fi change alone does not always mean HIGH risk. If an attempt expires, tap \textbf{Start over}; the attempt lasts five minutes, so waiting does not extend a generated code's lifetime.
+\par
+
+After a normal successful sign-in, a familiar trusted device in similar conditions can use device verification on its next sign-in. Recent failures or a report against the device can still require additional checks.
+\par
+
+\newpage
+\phantomsection\section*{3 Documents and notes}\addcontentsline{toc}{section}{3 Documents and notes}
+The home screen lists your documents, PDF files and notes. Items saved in a normal session belong to your online account. Sign in to the same account on another phone and tap \textbf{Refresh account} to see them.
+\par
+
+\phantomsection\subsection*{3.1 Add text or a note}\addcontentsline{toc}{subsection}{3.1 Add text or a note}
+\begin{enumerate}
+\item Tap \textbf{Add} beside \textbf{Documents} or \textbf{Notes}.
+\item Enter a title and the details or note text. Set \textbf{Private} on or off.
+\item Tap \textbf{Save document} or \textbf{Save note}. Private items are available in normal access and hidden in restricted access.
+\end{enumerate}
+\phantomsection\subsection*{3.2 Scan pages or attach a PDF}\addcontentsline{toc}{subsection}{3.2 Scan pages or attach a PDF}
+\begin{enumerate}
+\item Under \textbf{Documents}, tap \textbf{Add}. Choose \textbf{Scan a page with the camera} to capture a page, or \textbf{Choose a PDF file} to attach an existing PDF.
+\item For a scan, repeat the capture step for additional pages. The pages are saved as one PDF. Give the document a name and choose its \textbf{Private} setting.
+\item Tap \textbf{Save document}. On the home screen, tap \textbf{Open} for the PDF. Use \textbf{Next page} and \textbf{Previous page} to move through it.
+\end{enumerate}
+Use \textbf{Clear the attachment} before saving if you selected the wrong file. PDFs can be up to 20 MiB each, and an account can hold up to 100 items. Password-protected or damaged PDFs may not display in the viewer.
+\par
+
+To remove an item, use its \textbf{Delete} or \textbf{Delete note} control in normal access. Deleting removes it from the online account, so it also disappears on other phones after refresh. There is no recycle bin; keep a safety copy if you may need it later.
+\par
+
+\phantomsection\section*{4 Security \& Access}\addcontentsline{toc}{section}{4 Security \& Access}
+Open \textbf{Security \& Access} from the home screen after a normal sign-in. The main controls are:
+\par
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3162\linewidth}>{\raggedright\arraybackslash}p{0.6138\linewidth}}
+\toprule
+\textbf{Control} & \textbf{What it does}\\\midrule
+Trusted devices & Lists registered installations and their trust status.\\
+Remove trust & Requires extra checks on future sign-ins; does not end an already active session.\\
+Sign out on a device card & Ends that device's sessions.\\
+This wasn't me & Ends that device's sessions and flags it for higher-risk verification.\\
+Trust again & Restores trust and clears the device's report flag.\\
+Sign out all other sessions & Ends other sessions while keeping the one you are using.\\
+\bottomrule\end{tabular}}
+Open \textbf{Recent security activity} and tap a sign-in to inspect its details and available actions. \textbf{Code generator} lets you set or change the authenticator PIN after confirming your normal password.
+\par
+
+\begingroup\small
+Revocation is checked on requests and about every 30 seconds while the app is open. Changes in sign-in conditions can require verification again. \textbf{Privacy \& sign-in data} explains the information considered. Biometric images stay on the phone; online document contents use server-held encryption, not end-to-end encryption.
+\par
+\endgroup
+\newpage
+\phantomsection\section*{5 Restricted access}\addcontentsline{toc}{section}{5 Restricted access}
+A separate secondary credential opens a normal-looking account with private items hidden. Configure it during a normal full-access session; it is not the authenticator PIN.
+\par
+
+\phantomsection\subsection*{5.1 Set the secondary credential}\addcontentsline{toc}{subsection}{5.1 Set the secondary credential}
+\begin{enumerate}
+\item Open \textbf{Security \& Access \textgreater{} Restricted access}.
+\item Enter your normal password, then choose and confirm a different restricted credential of 8 to 128 characters.
+\item Tap \textbf{Save restricted credential}. Keep the secondary credential separate from your normal password.
+\end{enumerate}
+\phantomsection\subsection*{5.2 Use restricted access and return to full access}\addcontentsline{toc}{subsection}{5.2 Use restricted access and return to full access}
+\begin{enumerate}
+\item Sign out and begin signing in with the same email. If device verification appears, tap \textbf{Use password instead}.
+\item Enter the \textbf{secondary credential} in the ordinary \textbf{Password} field and tap \textbf{Continue}.
+\item The dashboard opens without private documents, private notes, private PDFs or security settings. Ordinary items remain available; there is no restricted-mode activation warning.
+\item To regain full access, \textbf{sign out and sign in normally}. There is no separate recovery screen for leaving restricted access.
+\end{enumerate}
+To remove the secondary credential, return to the restricted-access settings during normal access, enter your normal password and tap \textbf{Remove restricted credential}.
+\par
+
+\phantomsection\section*{6 Optional encrypted safety copy}\addcontentsline{toc}{section}{6 Optional encrypted safety copy}
+Online sign-in remains the main way to reach your account. A backup is an optional copy of documents, PDFs and notes, including private items. It does not include login passwords, PINs, recovery keys or signed-in sessions.
+\par
+
+\phantomsection\subsection*{6.1 Save a copy}\addcontentsline{toc}{subsection}{6.1 Save a copy}
+\begin{enumerate}
+\item Open \textbf{Security \& Access \textgreater{} Backup \& restore}.
+\item Choose and confirm a separate backup passphrase of at least 12 characters. Tap \textbf{Save encrypted safety copy}.
+\item Choose a location such as Downloads in Android's file picker and save the \textbf{.shieldbackup} file. Keep the passphrase separately; SHIELD cannot recover it.
+\end{enumerate}
+\phantomsection\subsection*{6.2 Restore a copy}\addcontentsline{toc}{subsection}{6.2 Restore a copy}
+\begin{enumerate}
+\item Sign in normally to the \textbf{same account} and open \textbf{Backup \& restore}.
+\item Enter the file's passphrase, tap \textbf{Choose a safety copy to restore} and select the file.
+\item Review the item count. Tap \textbf{Restore missing items} to proceed or \textbf{Cancel restore} to leave the account unchanged.
+\end{enumerate}
+\begingroup\small
+Restoring keeps existing items and skips identical copies. If a connection fails partway through, some items may already be restored; reconnect and retry the file. Both saving and restoring need internet. The safety-copy limit is 32 MiB, with up to 100 account items, 20 MiB per PDF and 1 MiB per text item.
+\par
+\endgroup
+\newpage
+\phantomsection\section*{7 Recovery and common problems}\addcontentsline{toc}{section}{7 Recovery and common problems}
+\phantomsection\subsection*{7.1 Forgotten password or authenticator PIN}\addcontentsline{toc}{subsection}{7.1 Forgotten password or authenticator PIN}
+\begin{enumerate}
+\item On the sign-in screen, tap \textbf{Forgot your password?}.
+\item Enter the account email and saved recovery key. Choose and confirm a new normal password and a new six-digit authenticator PIN.
+\item Tap \textbf{Reset password}. Save the replacement recovery key shown on screen, then sign in with the new details.
+\end{enumerate}
+Recovery ends existing sessions and replaces the old recovery key; your online documents remain. If you are already signed in normally and only want to change the PIN, use \textbf{Security \& Access \textgreater{} Code generator} with your normal password instead.
+\par
+
+\phantomsection\subsection*{7.2 If something does not work}\addcontentsline{toc}{subsection}{7.2 If something does not work}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.279\linewidth}>{\raggedright\arraybackslash}p{0.651\linewidth}}
+\toprule
+\textbf{What you see} & \textbf{What to do}\\\midrule
+No matching online account & Check the exact email on the original phone's dashboard. Use Sign in on the second phone. An old offline account is not automatically an online account.\\
+The six-digit code is rejected & Use Open code generator and the account's authenticator PIN. Do not use a fixed code or the Android screen-lock PIN. If expired, Start over.\\
+Generator temporarily locked & Five incorrect PINs lock the generator for ten minutes. Wait, then start a new sign-in; recovery can also replace the PIN.\\
+Connection error & Restore Wi-Fi or mobile data and retry. Sign-in, saving online items and backup operations require internet.\\
+Extra checks after reinstalling & Sign in to the same online account. Reinstalling creates a new device identity, so extra checks are expected. Your online contents do not require a backup file to reappear.\\
+Cannot unlock a backup & Check the backup passphrase and file. Use the same account for restore. A damaged file or forgotten passphrase cannot be recovered by SHIELD.\\
+Session ended & Sign in again. A device report, remote sign-out, recovery or more than 30 minutes without server activity can end a session. Foreground checks count as activity.\\
+\bottomrule\end{tabular}}
+\phantomsection\section*{8 Trying the four scenarios}\addcontentsline{toc}{section}{8 Trying the four scenarios}
+For evaluation, start with two Android phones on the same Wi-Fi, with VPN off and automatic time zone. Create one test account on A. Test in the order below, using fictional items.
+\par
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedright\arraybackslash}p{0.744\linewidth}}
+\toprule
+\textbf{Scenario} & \textbf{How to try it}\\\midrule
+LOW & Sign A out, then sign back in on A in the same conditions.\\
+MEDIUM & On fresh phone B, sign in to A's account using password and the generator on B. Other signals can legitimately add a HIGH check.\\
+HIGH & With both signed in, use A to report B via Trusted devices \textgreater{} This wasn't me. Sign B in again; expect password, code and device verification. Use Trust again afterward.\\
+Restricted & Set a secondary credential and mark sample items Private. Sign out; use the secondary credential in the Password field. Compare with normal access.\\
+\bottomrule\end{tabular}}
+\begingroup\small
+Run deliberate wrong-password/code tests last: repeated failures affect risk for 30 minutes. Restoring trust clears a report flag, but does not erase recent failures. For a full feature-by-feature test, use the separate manual test checklist supplied with this release.
+\par
+\endgroup
+\end{document}

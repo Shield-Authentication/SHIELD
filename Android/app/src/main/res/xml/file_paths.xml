@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shares only two cache folders with the camera app and installed PDF viewers.
+     Stored documents live in app-private storage and are never exposed. -->
+<paths>
+    <cache-path name="camera" path="camera/" />
+    <cache-path name="exports" path="exports/" />
+</paths>

@@ -1,0 +1,224 @@
+S.H.I.E.L.D. - USER GUIDE
+Secure Human Identity with Explainable Login and Duress
+Group 20 | Phase II | Android 2.2.1-backup
+Download: the project GitHub Releases page (after a verified release is published)
+
+CONTENTS
+
+1 Getting started .... 2
+  1.1 Install the app .... 2
+  1.2 Create an account .... 2
+  1.3 Finding your way around .... 2
+2 Signing in .... 3
+  2.1 Familiar device .... 3
+  2.2 Password and six-digit code .... 3
+  2.3 Higher-risk attempt .... 3
+  2.4 Understanding an extra check .... 3
+3 Documents and notes .... 4
+  3.1 Add text or a note .... 4
+  3.2 Scan pages or attach a PDF .... 4
+4 Security & Access .... 4
+5 Restricted access .... 5
+  5.1 Set the secondary credential .... 5
+  5.2 Use restricted access and return to full access .... 5
+6 Optional encrypted safety copy .... 5
+  6.1 Save a copy .... 5
+  6.2 Restore a copy .... 5
+7 Recovery and common problems .... 6
+  7.1 Forgotten password or authenticator PIN .... 6
+  7.2 If something does not work .... 6
+8 Trying the four scenarios .... 6
+
+SHIELD is an Android application for signing in according to the risk of an attempt and keeping documents and notes in an online account. This guide explains how to use the submitted app. No Android Studio, laptop server or programming setup is needed.
+
+
+1 GETTING STARTED
+
+Use an Android phone running Android 8 or later with internet access and a supported screen lock or strong biometric. Android 11 or later is recommended for device-lock fallback. This APK does not run on an iPhone or iPad.
+
+
+1.1 Install the app
+
+1. Open Download SHIELD.apk on the Android phone and download the file.
+2. Open the downloaded APK. If Android asks, allow this browser or file manager to install the app, then tap Install. This is a directly installed course-project APK.
+3. Open S.H.I.E.L.D. and keep the phone connected to the internet. If updating our existing app, install over it rather than uninstalling first.
+
+
+1.2 Create an account
+
+1. Tap New here? Create an account on the sign-in screen.
+2. Enter an email address and choose a normal password of 12 to 128 characters. Confirm the password.
+3. Choose and confirm a separate six-digit authenticator PIN, then tap Create account. This PIN is for SHIELD, not the phone screen lock.
+4. Save the recovery key shown on screen before tapping I saved it. It is shown only once and is needed if you forget your password.
+
+The account opens with eight fictional example documents. They can be kept for testing or deleted. Use sample material when evaluating the app; do not upload real identity or medical records.
+
+Keep track of | What it is used for
+Normal password | Normal sign-in and confirmation of security settings.
+Authenticator PIN | Unlocking SHIELD's built-in code generator.
+Recovery key | Resetting a forgotten password and authenticator PIN.
+
+For a second phone, use Sign in with this same account email. Creating another account will not give it access to the first account's documents.
+
+
+1.3 Finding your way around
+
+After signing in, the home screen shows Documents and Notes. Scroll down to open Security & Access or Sign out. Use the Back arrow to return from a screen. Tap Refresh account to load changes made on another phone.
+
+
+2 SIGNING IN
+
+Enter your account email and tap Continue. SHIELD chooses the next steps automatically. There is no scenario selector. The connection, device trust, recent unsuccessful attempts and devices you report can affect the path.
+
+Situation | Steps normally shown
+Familiar device / LOW | Device verification
+New or untrusted device / MEDIUM | Password, then verification code
+Higher-risk attempt / HIGH | Password, verification code, then device verification
+Secondary restricted credential | Ordinary-looking account with private content hidden
+
+
+2.1 Familiar device
+
+On the verification screen, tap the blue Verify button. Complete Android's biometric or device-lock prompt. Successful verification opens your account. Cancelling the prompt leaves you outside the account. To use the password route, tap Use password instead.
+
+
+2.2 Password and six-digit code
+
+1. Enter your normal account password and tap Continue.
+2. On Enter the verification code, tap Open code generator.
+3. Enter the six-digit authenticator PIN chosen when the account was created, then tap Unlock generator.
+4. The generator displays a temporary six-digit code. Tap Use this code to fill it in, then tap Continue on the verification screen.
+
+The PIN and code are different: you choose the PIN; SHIELD generates the code. No SMS is sent. The generator works on the phone being used to sign in, with internet access. Another signed-in phone is not needed.
+
+
+2.3 Higher-risk attempt
+
+Complete the password and code steps above. SHIELD then shows the blue Verify button. Complete Android's device verification to finish signing in. Completing the code step alone does not open the account on this path.
+
+
+2.4 Understanding an extra check
+
+Tap Why am I being asked? to read the reasons for the current sign-in checks. A new phone can require more steps, and a Wi-Fi change alone does not always mean HIGH risk. If an attempt expires, tap Start over; the attempt lasts five minutes, so waiting does not extend a generated code's lifetime.
+
+After a normal successful sign-in, a familiar trusted device in similar conditions can use device verification on its next sign-in. Recent failures or a report against the device can still require additional checks.
+
+
+3 DOCUMENTS AND NOTES
+
+The home screen lists your documents, PDF files and notes. Items saved in a normal session belong to your online account. Sign in to the same account on another phone and tap Refresh account to see them.
+
+
+3.1 Add text or a note
+
+1. Tap Add beside Documents or Notes.
+2. Enter a title and the details or note text. Set Private on or off.
+3. Tap Save document or Save note. Private items are available in normal access and hidden in restricted access.
+
+
+3.2 Scan pages or attach a PDF
+
+1. Under Documents, tap Add. Choose Scan a page with the camera to capture a page, or Choose a PDF file to attach an existing PDF.
+2. For a scan, repeat the capture step for additional pages. The pages are saved as one PDF. Give the document a name and choose its Private setting.
+3. Tap Save document. On the home screen, tap Open for the PDF. Use Next page and Previous page to move through it.
+
+Use Clear the attachment before saving if you selected the wrong file. PDFs can be up to 20 MiB each, and an account can hold up to 100 items. Password-protected or damaged PDFs may not display in the viewer.
+
+To remove an item, use its Delete or Delete note control in normal access. Deleting removes it from the online account, so it also disappears on other phones after refresh. There is no recycle bin; keep a safety copy if you may need it later.
+
+
+4 SECURITY & ACCESS
+
+Open Security & Access from the home screen after a normal sign-in. The main controls are:
+
+Control | What it does
+Trusted devices | Lists registered installations and their trust status.
+Remove trust | Requires extra checks on future sign-ins; does not end an already active session.
+Sign out on a device card | Ends that device's sessions.
+This wasn't me | Ends that device's sessions and flags it for higher-risk verification.
+Trust again | Restores trust and clears the device's report flag.
+Sign out all other sessions | Ends other sessions while keeping the one you are using.
+
+Open Recent security activity and tap a sign-in to inspect its details and available actions. Code generator lets you set or change the authenticator PIN after confirming your normal password.
+
+Revocation is checked on requests and about every 30 seconds while the app is open. Changes in sign-in conditions can require verification again. Privacy & sign-in data explains the information considered. Biometric images stay on the phone; online document contents use server-held encryption, not end-to-end encryption.
+
+
+5 RESTRICTED ACCESS
+
+A separate secondary credential opens a normal-looking account with private items hidden. Configure it during a normal full-access session; it is not the authenticator PIN.
+
+
+5.1 Set the secondary credential
+
+1. Open Security & Access > Restricted access.
+2. Enter your normal password, then choose and confirm a different restricted credential of 8 to 128 characters.
+3. Tap Save restricted credential. Keep the secondary credential separate from your normal password.
+
+
+5.2 Use restricted access and return to full access
+
+1. Sign out and begin signing in with the same email. If device verification appears, tap Use password instead.
+2. Enter the secondary credential in the ordinary Password field and tap Continue.
+3. The dashboard opens without private documents, private notes, private PDFs or security settings. Ordinary items remain available; there is no restricted-mode activation warning.
+4. To regain full access, sign out and sign in normally. There is no separate recovery screen for leaving restricted access.
+
+To remove the secondary credential, return to the restricted-access settings during normal access, enter your normal password and tap Remove restricted credential.
+
+
+6 OPTIONAL ENCRYPTED SAFETY COPY
+
+Online sign-in remains the main way to reach your account. A backup is an optional copy of documents, PDFs and notes, including private items. It does not include login passwords, PINs, recovery keys or signed-in sessions.
+
+
+6.1 Save a copy
+
+1. Open Security & Access > Backup & restore.
+2. Choose and confirm a separate backup passphrase of at least 12 characters. Tap Save encrypted safety copy.
+3. Choose a location such as Downloads in Android's file picker and save the .shieldbackup file. Keep the passphrase separately; SHIELD cannot recover it.
+
+
+6.2 Restore a copy
+
+1. Sign in normally to the same account and open Backup & restore.
+2. Enter the file's passphrase, tap Choose a safety copy to restore and select the file.
+3. Review the item count. Tap Restore missing items to proceed or Cancel restore to leave the account unchanged.
+
+Restoring keeps existing items and skips identical copies. If a connection fails partway through, some items may already be restored; reconnect and retry the file. Both saving and restoring need internet. The safety-copy limit is 32 MiB, with up to 100 account items, 20 MiB per PDF and 1 MiB per text item.
+
+
+7 RECOVERY AND COMMON PROBLEMS
+
+
+7.1 Forgotten password or authenticator PIN
+
+1. On the sign-in screen, tap Forgot your password?.
+2. Enter the account email and saved recovery key. Choose and confirm a new normal password and a new six-digit authenticator PIN.
+3. Tap Reset password. Save the replacement recovery key shown on screen, then sign in with the new details.
+
+Recovery ends existing sessions and replaces the old recovery key; your online documents remain. If you are already signed in normally and only want to change the PIN, use Security & Access > Code generator with your normal password instead.
+
+
+7.2 If something does not work
+
+What you see | What to do
+No matching online account | Check the exact email on the original phone's dashboard. Use Sign in on the second phone. An old offline account is not automatically an online account.
+The six-digit code is rejected | Use Open code generator and the account's authenticator PIN. Do not use a fixed code or the Android screen-lock PIN. If expired, Start over.
+Generator temporarily locked | Five incorrect PINs lock the generator for ten minutes. Wait, then start a new sign-in; recovery can also replace the PIN.
+Connection error | Restore Wi-Fi or mobile data and retry. Sign-in, saving online items and backup operations require internet.
+Extra checks after reinstalling | Sign in to the same online account. Reinstalling creates a new device identity, so extra checks are expected. Your online contents do not require a backup file to reappear.
+Cannot unlock a backup | Check the backup passphrase and file. Use the same account for restore. A damaged file or forgotten passphrase cannot be recovered by SHIELD.
+Session ended | Sign in again. A device report, remote sign-out, recovery or more than 30 minutes without server activity can end a session. Foreground checks count as activity.
+
+
+8 TRYING THE FOUR SCENARIOS
+
+For evaluation, start with two Android phones on the same Wi-Fi, with VPN off and automatic time zone. Create one test account on A. Test in the order below, using fictional items.
+
+Scenario | How to try it
+LOW | Sign A out, then sign back in on A in the same conditions.
+MEDIUM | On fresh phone B, sign in to A's account using password and the generator on B. Other signals can legitimately add a HIGH check.
+HIGH | With both signed in, use A to report B via Trusted devices > This wasn't me. Sign B in again; expect password, code and device verification. Use Trust again afterward.
+Restricted | Set a secondary credential and mark sample items Private. Sign out; use the secondary credential in the Password field. Compare with normal access.
+
+Run deliberate wrong-password/code tests last: repeated failures affect risk for 30 minutes. Restoring trust clears a report flag, but does not erase recent failures. For a full feature-by-feature test, use the separate manual test checklist supplied with this release.

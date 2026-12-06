@@ -1,0 +1,27 @@
+.gradle/
+.kotlin/
+**/build/
+**/node_modules/
+Backend/dist/
+local.properties
+.idea/
+.DS_Store
+*.log
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+.dev.vars
+*.shieldbackup
+
+# Generated Worker bundle and local Cloudflare state
+.wrangler/
+Backend/.wrangler/
+Backend/.dev.vars*
+# Release binaries are attached to GitHub Releases, not committed
+releases/*.apk
+# Android signing material
+*.p12
+*.pem
+keystore.properties

@@ -1,0 +1,18 @@
+name = "shield-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-06"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shield-db"
+database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "REPLACE_WITH_NEW_R2_BUCKET_NAME"
+
+# Provision these with `wrangler secret put`; do not put secret values here:
+# OTP_KEY
+# STORAGE_KEY
+# APK_UPLOAD_KEY

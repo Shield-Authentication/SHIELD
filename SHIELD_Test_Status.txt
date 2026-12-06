@@ -1,0 +1,54 @@
+SHIELD 2.2.1-BACKUP — VERIFICATION RECORD
+=========================================
+APK: versionCode 6 / 2.2.1-backup / com.group20.shield
+APK SHA-256: 10858cfa08b218a7e03de57cbbe515020118fe0f63b60b00b7a807dea935c2ac
+Public download was fetched and matches this local signed APK byte for byte.
+APK Signature Scheme v2 verifies. Release uses the existing sideload signing
+identity and is not Android-debuggable.
+
+PASS: Android release build, release vital checks and all 19 JVM tests.
+Seven new tests cover content/Unicode/private/PDF portability, random salt/IV,
+wrong passphrases, header/payload corruption, truncation, invalid input and
+deduplication fingerprints. Twelve retained tests cover policy helpers and
+Keystore-signature encoding. Active risk policy remains server-authoritative.
+
+PASS: 8 additional native backup walkthrough checks, listed below.
+Prior 42 native app checks are retained in Android_Feature_Walkthroughs.json;
+this update does not claim all 50 were rerun together on the final APK.
+Testing used the actual app, Android file picker, device-credential prompt and
+PDF viewer on the isolated API 35 emulator against the live HTTPS service.
+Fresh reinstall removed the old app Keystore. No physical Android handset,
+fingerprint/face sensor or two simultaneous physical phones was tested here.
+
+NEW NATIVE CHECKS
+1. PASS: Actual Android file picker exports encrypted documents, private notes and a camera PDF
+2. PASS: Wrong backup passphrase is rejected before any account writes
+3. PASS: Identical safety-copy restore skips existing content without duplication
+4. PASS: Synthetic note, text document and scanned PDF removed before recovery test
+5. PASS: Normal online sign-in succeeds on fresh installation before optional restore
+6. PASS: Fresh-install restore adds deleted note, private document and camera PDF while preserving other online items
+7. PASS: Restored camera PDF opens with both pages after old Keystore was removed
+8. PASS: Restored private notes/documents/PDF and backup controls stay hidden in restricted access
+
+Backend source is unchanged by this feature:
+commit 2d9f0219284243a675f263002fb47d4d75da5034 / saved version 8.
+Existing evidence: 21 compiled-worker checks and five generator/account live
+checks; earlier 16 live regressions remain historical. These backend checks
+were not rerun for this Android-only backup addition. Server rate limits remain.
+Deployment <PREVIOUS_DEPLOYMENT_REFERENCE> applied environment revision 5
+for the upload-only credential. STORAGE_KEY and OTP_KEY were preserved.
+
+BEHAVIOR AND LIMITS
+Online sign-in remains primary. Backups are optional documents/notes/PDF copies,
+not an offline account/login database. Passphrase remains local; no external
+authentication, SMS, backup or email provider was added.
+Wrong/corrupted archives are fully rejected before any content uploads.
+Restore requires the same normally authenticated account, adds missing copies,
+preserves private markings, and never overwrites or deletes existing items.
+Restore is sequential, not atomic: an interruption can leave successful items;
+retry skips identical copies. Export/restore require internet. Existing limits
+and rate limits can pause a large restore; wait and retry without deleting data.
+100 account items, 32 MiB backup content, 20 MiB/PDF, 1 MiB/text item.
+The seven new JVM tests and eight native checks are evidence for these paths,
+not a claim of exhaustive security auditing or production certification.
+See SHIELD_User_Guide.txt for operation and security limitations.
