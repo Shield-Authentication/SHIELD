@@ -19,6 +19,7 @@ local.properties
 .wrangler/
 Backend/.wrangler/
 Backend/.dev.vars*
+Backend/wrangler.toml
 # Release binaries are attached to GitHub Releases, not committed
 releases/*.apk
 # Android signing material

@@ -1,3 +1,5 @@
 # Release artifacts
 
-Distributable APKs will be attached to versioned GitHub Releases after a new backend is deployed, the Android API origin is configured, and a dedicated release signing key is provisioned. The APK from the original archive is intentionally not included here: it targets the previous backend deployment and uses the previous sideload signing identity.
+Distributable APKs are attached to versioned GitHub Releases rather than committed to Git. The APK from the original archive is intentionally excluded because it targets the previous backend deployment and uses the previous sideload signing identity.
+
+The fresh signed `2.2.1-backup` release APK targets `https://shield-api.shield-auth-api.workers.dev` and uses a dedicated RSA-4096 release signing keystore kept outside source control.
