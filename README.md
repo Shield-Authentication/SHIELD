@@ -4,7 +4,7 @@
 
 SHIELD is a team-built Android authentication and document-management application developed for the CSE547 Usable Security and Privacy project. The implementation combines device-based verification, risk-adaptive authentication flows, scoped sessions, and protected document backup.
 
-> **Publication status:** This repository is a prepared source snapshot, not a live deployment. The original backend URL and owner-specific deployment configuration have been removed from this publication draft. A new Cloudflare deployment, fresh secrets, and a newly signed APK are required before public demonstration.
+> **Publication status:** The repository remains **private** pending team attribution (`CONTRIBUTORS.md`) and license (`LICENSE`) approval. A fresh Cloudflare backend (`https://shield-api.shield-auth-api.workers.dev`) is deployed and verified (see [docs/testing/BASELINE_EVIDENCE.md](docs/testing/BASELINE_EVIDENCE.md)), and a newly signed release APK (`v2.2.1-backup`) is built with a dedicated external keystore.
 
 ## Project components
 
